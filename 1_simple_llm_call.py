@@ -17,5 +17,5 @@ parser = StrOutputParser()
 chain = prompt | model | parser
 
 # Run it
-result = chain.invoke({"question": "What is the capital of Australia?"})
+result = chain.invoke({"question": "Which of the programming languages are single threaded ?"})
 print(result)

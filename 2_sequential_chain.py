@@ -2,9 +2,12 @@ from langchain_openai import ChatOpenAI
 from dotenv import load_dotenv
 from langchain_core.prompts import PromptTemplate
 from langchain_core.output_parsers import StrOutputParser
+from langchain_google_genai import ChatGoogleGenerativeAI
+import os
 
 load_dotenv()
 
+os.environ['LANGCHAIN_PROJECT'] = 'Sequential LLM Flow'
 prompt1 = PromptTemplate(
     template='Generate a detailed report on {topic}',
     input_variables=['topic']
@@ -16,7 +19,7 @@ prompt2 = PromptTemplate(
 )
 
 
-model = ChatOpenAI()
+model = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0)
 
 parser = StrOutputParser()
 
